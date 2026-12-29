@@ -7,22 +7,22 @@ class CfgFunctions
         {recompile=1;
             class MFD_toggle
             {
-                file = QPATHOF(scripts\MELB_MFD_toggle.sqf);
+                file = QPATHTOF(functions\fnc_MELB_toggleFLIR.sqf);
                 description = "MELB MFD Toggle";
             };
             class Handler
             {
-                file = QPATHOF(scripts\MELB_Handler.sqf);
+                file = QPATHTOF(functions\fnc_MELB_handler.sqf);
                 description = "MELB Handler";
             };
             class FLIRHandler
             {
-                file = QPATHOF(scripts\MELB_FLIRHandler.sqf);
+                file = QPATHTOF(functions\fnc_FLIRHandler.sqf);
                 description = "MELB FLIR Handler";
             };
             class tailNumber
             {
-                file = QPATHOF(scripts\MELB_tailNumber.sqf);
+                file = QPATHTOF(functions\fnc_MELB_tailNumber.sqf);
                 description = "Tail number handler for MELB";
             };
         };

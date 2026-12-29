@@ -6,3 +6,9 @@ workshop = [
     "1638341685", # DUI Workshop ID
     "561177050", # MELB workshop id
 ]
+
+[rhs]
+extends = "default"
+workshop = [
+    "843577117", # RHS USAF Workshop ID
+]

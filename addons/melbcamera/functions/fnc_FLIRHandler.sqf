@@ -1,3 +1,4 @@
+#include "../script_component.hpp"
 /*
 UH1Y Flir camera handling script
 handles monitor stuff
@@ -7,7 +8,7 @@ a: reyhard
 disableSerialization;
 
 uiNamespace setVariable ["MELB_FLIRCtrl",_this select 0];
-
+TRACE_1("MELB FLIR handler initialized",_this select 0);
 /*
 gunner
 high refresh rate loop [0.1 sec]
@@ -26,7 +27,7 @@ high refresh rate loop [0.1 sec]
     _MELB_noise_ppEffect ppEffectCommit 0;
 
     disableSerialization;
-    private _p    = call RHS_fnc_findPlayer;
+    private _p    = missionNamespace getVariable ["bis_fnc_moduleRemoteControl_unit", player];
     private _v    = vehicle _p;
 
     private _c            = uiNamespace getVariable "MELB_FLIRCtrl";
@@ -54,7 +55,8 @@ high refresh rate loop [0.1 sec]
             private _visionMode        = currentVisionMode _p;
             if(_visionMode != _previousMode)then
             {
-                _v setVariable ["MELB_mode",_visionMode,true];
+                // the pilot drives the monitor only when there is no copilot
+                if(_p == gunner _v || {!alive gunner _v})then{_v setVariable ["MELB_mode",_visionMode,true];};
                 _previousMode = _visionMode;
                 switch(_visionMode)do
                 {
@@ -122,7 +124,7 @@ low refresh rate loop [1 sec]
 [] spawn
 {
     disableSerialization;
-    private _p    = call RHS_fnc_findPlayer;
+    private _p    = missionNamespace getVariable ["bis_fnc_moduleRemoteControl_unit", player];
     private _v    = vehicle _p;
 
     private _c            = uiNamespace getVariable "MELB_FLIRCtrl";
@@ -141,7 +143,8 @@ low refresh rate loop [1 sec]
             zoom is refreshed at low rate to avoid excessive mp traffic + data is transfered only in case of change
         */
 
-        if(_oldZoom != _zoomLevel)then{_v setVariable ["MELB_zoom",_zoomLevel,true];_oldZoom=_zoomLevel;};
+        // outside of the optics the control still holds its placeholder text ("28x"), do not send that to the monitor
+        if(cameraView == "gunner" && {_p == gunner _v || {!alive gunner _v}} && {_zoomLevel > 0} && {_oldZoom != _zoomLevel})then{_v setVariable ["MELB_zoom",_zoomLevel,true];_oldZoom=_zoomLevel;};
 
         sleep 1;
     };

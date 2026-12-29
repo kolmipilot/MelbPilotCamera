@@ -1,9 +1,11 @@
+#include "../script_component.hpp"
 /*
 toggle flir cam in UH1
 
 a: reyhard
 */
-private _p = call RHS_fnc_findPlayer;
+TRACE_1("MELB toggle FLIR called",player);
+private _p = missionNamespace getVariable ["bis_fnc_moduleRemoteControl_unit", player];
 private _v = vehicle _p;
 
 if(_p == driver _v)then{

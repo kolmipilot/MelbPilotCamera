@@ -17,7 +17,7 @@ class CfgPatches {
         weapons[] = {};
     };
 };
-
+#include "cfgFunctions.hpp"
 class RscControlsGroup;
 class RscText;
 class RangeText: RscText
@@ -383,6 +383,20 @@ class RscInGameUI
         };
         onLoad="['onLoad',_this,'RscUnitInfoAirRTDFullNoWeapon','IGUI'] call (uinamespace getvariable 'BIS_fnc_initDisplay');_this call KOLMI_MELB_fnc_handler";
     };
+    // RHS USAF redefines the Rsc_MELB_* classes above, separate names keep our handlers in use
+    class KOLMI_MELB_UnitInfo: Rsc_MELB_UnitInfo
+    {
+        onLoad="['onLoad',_this,'RscUnitInfo','IGUI'] call (uinamespace getvariable 'BIS_fnc_initDisplay');_this call KOLMI_MELB_fnc_handler";
+    };
+    class KOLMI_MELB_RTD_UnitInfo: Rsc_MELB_RTD_UnitInfo
+    {
+        onLoad="['onLoad',_this,'RscUnitInfoAirRTDFullNoWeapon','IGUI'] call (uinamespace getvariable 'BIS_fnc_initDisplay');_this call KOLMI_MELB_fnc_handler";
+    };
+    class KOLMI_MELB_Turret_UnitInfo: Rsc_MELB_Turret_UnitInfo
+    {
+        onLoad="['onLoad',_this,'RscUnitInfo','IGUI'] call (uinamespace getvariable 'BIS_fnc_initDisplay'); _this spawn KOLMI_MELB_fnc_FLIRHandler";
+    };
 };
 
 #include "CfgVehicles.hpp"
+#include "CfgEventHandlers.hpp"
