@@ -118,32 +118,32 @@ class CfgVehicles
             maxFov=1.28;
         };
         class UserActions
-		{
-			class MFD_Toggle
-			{
-				displayName="Toggle Monitor";
-				onlyforplayer=1;
-				position="doplnovani";
-				radius=2;
-				shortcut="LandGearUp";
-				condition="((call MELB_fnc_findPlayer)==driver this) or ((call MELB_fnc_findPlayer)==gunner this) ";
-				statement="call KOLMI_MELB_fnc_MFD_toggle";
-				showWindow=0;
-			};
-			class SAFEMODE
-			{
-				displayName="<t color='#00FF7F'>MASTERSAFE</t>";
-				condition="(call MELB_fnc_findPlayer) in this";
-				statement="(call MELB_fnc_findPlayer) action ['SwitchWeapon', this, (call MELB_fnc_findPlayer), 0];";
-				position="";
-				radius=10;
-				priority=10.5;
-				onlyforplayer=1;
-				showWindow=0;
-				shortcut="user13";
-				hideOnUse=1;
-			};
-		};
+        {
+            class MFD_Toggle
+            {
+                displayName="Toggle Monitor";
+                onlyforplayer=1;
+                position="doplnovani";
+                radius=2;
+                shortcut="LandGearUp";
+                condition="((call MELB_fnc_findPlayer)==driver this) or ((call MELB_fnc_findPlayer)==gunner this) ";
+                statement="call KOLMI_MELB_fnc_MFD_toggle";
+                showWindow=0;
+            };
+            class SAFEMODE
+            {
+                displayName="<t color='#00FF7F'>MASTERSAFE</t>";
+                condition="(call MELB_fnc_findPlayer) in this";
+                statement="(call MELB_fnc_findPlayer) action ['SwitchWeapon', this, (call MELB_fnc_findPlayer), 0];";
+                position="";
+                radius=10;
+                priority=10.5;
+                onlyforplayer=1;
+                showWindow=0;
+                shortcut="user13";
+                hideOnUse=1;
+            };
+        };
     };
     class MELB_AH6M: MELB_base{
         magazines[]+=
